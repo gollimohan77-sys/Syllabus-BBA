@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management and Cost Accounting</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(255, 255, 255, 0.07);
+      --card2: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue: #3b82f6;
+      --blue2: #1d4ed8;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.22), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(15, 23, 42, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), #60a5fa);
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.28);
+      font-weight: 900;
+    }
+
+    .brand small {
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .nav button {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      padding: 10px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 1240px;
+      margin: auto;
+      padding: 72px 22px 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: #bfdbfe;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 1;
+      max-width: 960px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .pill.gold {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 24px 22px 70px;
+    }
+
+    .section {
+      display: none;
+      animation: fade 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .section-title h2 {
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: 0.25s;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--card2);
+      border-color: rgba(59, 130, 246, 0.38);
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .metric-value {
+      font-size: 31px;
+      font-weight: 950;
+      margin-top: 8px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #bfdbfe;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(29, 78, 216, 0.75);
+      color: white;
+      text-align: left;
+      padding: 15px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 15px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    td strong {
+      color: #fff;
+    }
+
+    .btl {
+      display: inline-flex;
+      min-width: 38px;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-weight: 900;
+    }
+
+    .accordion-wrap {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .side-list {
+      position: sticky;
+      top: 86px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .unit-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      padding: 15px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 800;
+    }
+
+    .unit-btn:hover,
+    .unit-btn.active {
+      background: var(--blue);
+      color: white;
+      border-color: transparent;
+    }
+
+    .unit-detail {
+      min-height: 460px;
+    }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .topic {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      padding: 9px 13px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .match-card .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .percentage {
+      font-size: 28px;
+      font-weight: 950;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .bar {
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 18px 0 14px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      border-radius: 999px;
+    }
+
+    .role-card h3 {
+      color: #fff;
+    }
+
+    .salary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .salary {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .salary small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .salary b {
+      color: #fde68a;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean li {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .footer-note {
+      margin-top: 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .nav {
+        justify-content: flex-start;
+      }
+      .span-3, .span-4, .span-6, .span-8, .span-12 {
+        grid-column: span 12;
+      }
+      .accordion-wrap {
+        grid-template-columns: 1fr;
+      }
+      .side-list {
+        position: static;
+      }
+      .topic-list {
+        grid-template-columns: 1fr;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">MCA</div>
+        <div>
+          <strong>Management and Cost Accounting</strong>
+          <small>BBA Y26 · 3 Credits · L-T-P-S 2-0-2-0</small>
+        </div>
+      </div>
+      <div class="nav" id="navButtons">
+        <button class="active" onclick="showSection('overview', this)">Overview</button>
+        <button onclick="showSection('outcomes', this)">CO Mapping</button>
+        <button onclick="showSection('syllabus', this)">Syllabus</button>
+        <button onclick="showSection('global', this)">Global Match</button>
+        <button onclick="showSection('tools', this)">Tools</button>
+        <button onclick="showSection('careers', this)">Careers</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">📘 BBA 2026 Academic Blueprint</div>
+    <h1>Management and Cost Accounting</h1>
+    <p>
+      A modern managerial accounting course that connects cost control, budgeting, variance analysis,
+      FP&amp;A platforms, transfer pricing, performance measurement and AI-enabled financial reporting
+      with real business decision-making.
+    </p>
+    <div class="hero-actions">
+      <span class="pill gold">3 Credits</span>
+      <span class="pill">L-T-P-S: 2-0-2-0</span>
+      <span class="pill">Pre-requisite: Nil</span>
+      <span class="pill">AI + FP&amp;A Integrated</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="section active">
+      <div class="section-title">
+        <h2>Course Overview</h2>
+      </div>
+      <div class="grid">
+        <div class="card span-3"><div class="metric-label">Credits</div><div class="metric-value">3</div></div>
+        <div class="card span-3"><div class="metric-label">L-T-P-S</div><div class="metric-value">2-0-2-0</div></div>
+        <div class="card span-3"><div class="metric-label">COs</div><div class="metric-value">6</div></div>
+        <div class="card span-3"><div class="metric-label">Global Match</div><div class="metric-value">75–84%</div></div>
+        <div class="card span-8">
+          <h3>Course Positioning</h3>
+          <p>
+            This course develops practical managerial accounting ability through cost analysis,
+            funds flow, marginal costing, budgeting, standard costing, decision-relevant costing,
+            responsibility centres, transfer pricing and performance management systems.
+          </p>
+        </div>
+        <div class="card span-4">
+          <h3>AI & Digital Angle</h3>
+          <p>
+            The course introduces modern FP&amp;A platforms such as Anaplan, Pigment, Cube and Planful,
+            along with Excel, Power BI and AI-based reporting workflows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes" class="section">
+      <div class="section-title"><h2>Course Outcomes & Mapping</h2></div>
+      <table>
+        <thead>
+          <tr><th>CO</th><th>Course Outcome</th><th>PO/PSO</th><th>BTL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>CO1</strong></td><td>Analyze modern cost management practices used in organizations.</td><td>PO1, PO2, PSO1</td><td><span class="btl">4</span></td></tr>
+          <tr><td><strong>CO2</strong></td><td>Apply strategic cost management techniques for competitive advantage.</td><td>PO1, PO4, PO5, PSO1</td><td><span class="btl">3</span></td></tr>
+          <tr><td><strong>CO3</strong></td><td>Prepare and analyze budgets, cost statements and financial reports for managerial decision-making.</td><td>PO1, PO5, PO6, PSO1</td><td><span class="btl">3</span></td></tr>
+          <tr><td><strong>CO4</strong></td><td>Compute and interpret standard costs and variances for effective cost control and performance evaluation.</td><td>PO3, PO5, PO9, PSO2</td><td><span class="btl">3</span></td></tr>
+          <tr><td><strong>CO5</strong></td><td>Use digital and AI-based tools for managerial accounting analysis and reporting.</td><td>PO6, PO7, PO8, PSO2</td><td><span class="btl">3</span></td></tr>
+          <tr><td><strong>CO6</strong></td><td>Evaluate responsibility centres and transfer pricing systems.</td><td>PO3, PO5, PO9, PO10, PSO2</td><td><span class="btl">4</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="syllabus" class="section">
+      <div class="section-title"><h2>Interactive Syllabus</h2></div>
+      <div class="accordion-wrap">
+        <div class="side-list" id="unitButtons"></div>
+        <div class="card unit-detail" id="unitDetail"></div>
+      </div>
+    </section>
+
+    <section id="global" class="section">
+      <div class="section-title"><h2>Global University Matching</h2></div>
+      <div class="grid" id="benchmarkGrid"></div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-title"><h2>Tools, Certifications & Skills</h2></div>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>Tools Ecosystem</h3>
+          <div class="chips" id="toolsList"></div>
+        </div>
+        <div class="card span-4">
+          <h3>Certifications</h3>
+          <ul class="clean" id="certList"></ul>
+        </div>
+        <div class="card span-4">
+          <h3>Skills Developed</h3>
+          <ul class="clean" id="skillsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="careers" class="section">
+      <div class="section-title"><h2>Career Pathways & Packages</h2></div>
+      <div class="grid" id="careerGrid"></div>
+      <div class="section-title" style="margin-top:30px"><h2>Hiring Companies</h2></div>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>India</h3>
+          <div class="chips" id="indiaCompanies"></div>
+        </div>
+        <div class="card span-6">
+          <h3>Global</h3>
+          <div class="chips" id="globalCompanies"></div>
+        </div>
+      </div>
+      <div class="card span-12" style="margin-top:18px">
+        <h3>Placement Relevance</h3>
+        <ul class="clean" id="placementList"></ul>
+      </div>
+    </section>
+
+    <p class="footer-note">Designed as a single-file interactive academic course page · Ready for Netlify hosting</p>
+  </main>
+
+  <script>
+    const syllabus = [
+      { co: 'CO1', title: 'Management Accounting Fundamentals', topics: ['Objectives and Scope of Management Accounting', 'Functions, Advantages and Limitations', 'Management vs Financial vs Cost Accounting', 'Financial Statement Analysis', 'Comparative Financial Statements', 'Common Size Statements', 'Trend Analysis', 'Ratio Analysis'] },
+      { co: 'CO2', title: 'Funds Flow and Strategic Cost Decisions', topics: ['Funds Flow Statements', 'Working Capital Analysis', 'Cash Flow Analysis', 'Marginal Costing', 'Profit Volume Ratio', 'Break-even Analysis', 'Margin of Safety', 'Decision-making Problems'] },
+      { co: 'CO3', title: 'Cost Accounting and Budgeting', topics: ['Meaning and Objectives of Cost Accounting', 'Material Cost', 'Labour Cost', 'Overheads', 'Preparation of Cost Sheet', 'Budget Preparation', 'Cost Statements', 'Financial Reports for Decision-making'] },
+      { co: 'CO4', title: 'Costing Methods and Standard Costing', topics: ['Contract Costing', 'Batch Costing', 'Unit Costing', 'Job Costing', 'Process Costing', 'Service Costing', 'Standard Costing', 'Variance Analysis', 'Budgetary Control', 'FP&A Platforms', 'Anaplan', 'Pigment', 'Cube', 'Planful'] },
+      { co: 'CO5', title: 'Decision-Relevant Costing', topics: ['Make-or-Buy Decisions', 'Accept-or-Reject Special Orders', 'Product Mix Decisions', 'Capacity Constraints', 'Target Costing', 'Value Pricing', 'Drop-or-Continue Decisions', 'AI-based Managerial Reporting'] },
+      { co: 'CO6', title: 'Performance Measurement and Transfer Pricing', topics: ['Responsibility Centres', 'Cost Centres', 'Revenue Centres', 'Profit Centres', 'Investment Centres', 'Transfer Pricing', 'Balanced Scorecard', 'ROI', 'Residual Income', 'Economic Value Added (EVA)', 'Non-financial KPIs', 'OKRs'] }
+    ];
+
+    const benchmarks = [
+      { university: 'Wharton School', area: 'Managerial Accounting and Financial Planning', match: 84, reason: 'Matches managerial accounting, budgeting, cost analysis, variance analysis and decision-oriented accounting systems.' },
+      { university: 'Harvard Business School', area: 'Management Control Systems', match: 78, reason: 'Matches responsibility centres, transfer pricing, performance measurement and strategic cost management.' },
+      { university: 'MIT Sloan', area: 'Business Analytics and Financial Planning', match: 75, reason: 'Matches FP&A systems, planning analytics, budgeting platforms and data-driven managerial decision-making.' },
+      { university: 'NYU Stern', area: 'Cost Management and Corporate Performance', match: 80, reason: 'Matches cost behaviour, strategic pricing, budgeting, standard costing and managerial reporting.' }
+    ];
+
+    const tools = ['Microsoft Excel','Power BI','Anaplan','Pigment','Cube','Planful','SAP FICO','Oracle ERP','QuickBooks','Tally','ChatGPT','AI Financial Reporting Tools'];
+    const certifications = ['Certified Management Accountant (CMA)','ACCA Foundations','Financial Planning & Analysis (FP&A)','Microsoft Excel Expert','Power BI Data Analyst','SAP FICO Fundamentals','Corporate Finance Institute (CFI) FMVA'];
+    const skills = ['Managerial Accounting','Cost Analysis','Budgeting','Variance Analysis','Financial Reporting','Decision Making','Strategic Cost Management','Transfer Pricing','Performance Measurement','AI-assisted Financial Analytics'];
+
+    const careers = [
+      { role: 'Management Accountant', india: '₹5–12 LPA', global: 'USD 75k–120k' },
+      { role: 'Cost Accountant', india: '₹4–10 LPA', global: 'USD 70k–110k' },
+      { role: 'FP&A Analyst', india: '₹6–15 LPA', global: 'USD 90k–140k' },
+      { role: 'Business Finance Analyst', india: '₹5–14 LPA', global: 'USD 85k–135k' },
+      { role: 'Corporate Planning Analyst', india: '₹6–16 LPA', global: 'USD 95k–150k' }
+    ];
+
+    const indiaCompanies = ['Deloitte','EY','KPMG','PwC','Infosys','TCS','Reliance','Aditya Birla Group','ICICI Bank','HDFC Bank'];
+    const globalCompanies = ['Amazon','Microsoft','Google','JP Morgan','Goldman Sachs','Accenture','McKinsey','SAP','Oracle'];
+    const placement = ['Develops strong managerial accounting and budgeting capabilities.','Builds FP&A and strategic finance foundations.','Introduces modern AI-enabled accounting workflows.','Supports careers in finance, accounting and business analytics.','Prepares students for managerial reporting and corporate planning roles.','Connects accounting with strategic decision-making.'];
+
+    function showSection(id, button) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderUnits(activeIndex = 0) {
+      const unitButtons = document.getElementById('unitButtons');
+      unitButtons.innerHTML = syllabus.map((u, i) => `<button class="unit-btn ${i === activeIndex ? 'active' : ''}" onclick="renderUnits(${i})"><strong>${u.co}</strong> · ${u.title}</button>`).join('');
+
+      const unit = syllabus[activeIndex];
+      document.getElementById('unitDetail').innerHTML = `
+        <span class="pill gold">${unit.co}</span>
+        <h3 style="font-size:30px;margin-top:18px;color:white">${unit.title}</h3>
+        <p style="margin-top:10px">Click the left-side CO buttons to switch between syllabus modules.</p>
+        <div class="topic-list">
+          ${unit.topics.map(t => `<div class="topic">✓ ${t}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderBenchmarks() {
+      document.getElementById('benchmarkGrid').innerHTML = benchmarks.map(b => `
+        <div class="card span-6 match-card">
+          <div class="top">
+            <div>
+              <h3>${b.university}</h3>
+              <p>${b.area}</p>
+            </div>
+            <div class="percentage">${b.match}%</div>
+          </div>
+          <div class="bar"><span style="width:${b.match}%"></span></div>
+          <p>${b.reason}</p>
+        </div>
+      `).join('');
+    }
+
+    function chips(id, data) {
+      document.getElementById(id).innerHTML = data.map(x => `<span class="chip">${x}</span>`).join('');
+    }
+
+    function list(id, data) {
+      document.getElementById(id).innerHTML = data.map(x => `<li>✓ ${x}</li>`).join('');
+    }
+
+    function renderCareers() {
+      document.getElementById('careerGrid').innerHTML = careers.map(c => `
+        <div class="card span-4 role-card">
+          <h3>${c.role}</h3>
+          <div class="salary-grid">
+            <div class="salary"><small>India Package</small><b>${c.india}</b></div>
+            <div class="salary"><small>Global Package</small><b>${c.global}</b></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderUnits();
+    renderBenchmarks();
+    chips('toolsList', tools);
+    list('certList', certifications);
+    list('skillsList', skills);
+    renderCareers();
+    chips('indiaCompanies', indiaCompanies);
+    chips('globalCompanies', globalCompanies);
+    list('placementList', placement);
+  </script>
+</body>
+</html>
